@@ -1,8 +1,8 @@
-// EMBERWING POST entrypoint: 12 sorties, 6 airfields, 4 aircraft, 96 rings,
-// 5 weather fronts, a coin economy, an upgrade shop and a slingshot launcher.
+// EMBERWING POST entrypoint: curved canyon route, 21 rings, 5 canyon zones,
+// 20 refits (5 parts x 4 levels), combo chains, graded flight report, hangar shop.
 // The game itself is game/index.html; this program copies game/ and
 // screenshots/ to the output directory and writes dossier.json for the judge.
-const ENTRY_TITLE = 'EMBERWING POST — 12 Sorties, 6 Airfields, 4 Aircraft, 96 Rings';
+const ENTRY_TITLE = 'EMBERWING POST — 21 Rings, 5 Canyon Zones, 20 Refits, Combo Chains';
 console.log(`Packing ${ENTRY_TITLE}`);
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
