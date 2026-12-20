@@ -1009,9 +1009,9 @@ var MissionDirector = {
   objectiveLine: function () {
     if (F.phase === "rings")
       return "RING " + Math.min(F.ringsHit + F.ringsMissed + 1, sortie().rings) + "/" + sortie().rings +
-             "  ·  " + fmtInt(Math.max(0, F.ringDist)) + " FT";
+             " · " + fmtInt(Math.max(0, F.ringDist)) + " FT";
     return "LAND " + destField().code + " RWY " + pad(destField().rwy, 2) +
-           "  ·  " + (F.runwayDist / 6076).toFixed(1) + " NM";
+           " · " + (F.runwayDist / 6076).toFixed(1) + " NM";
   }
 };
 
@@ -2011,18 +2011,18 @@ var HudRenderer = {
                           F.stall ? "#ff6b6b" : "#7be0ff");
     HudRenderer.dataBlock(58, 262, "ALTITUDE", fmtInt(F.altitude), "FT", "#ffffff");
     text("DISTANCE", 58, 356, 20, "#9fc7e8", "left", "700");
-    mono(fmtInt(F.distM) + " m", 58, 398, 42, "#ffd60a", "left");
-    text(Math.round(progressFrac() * 100) + "% to " + destField().code, 358, 398, 21, "#2dff6a", "right", "800");
+    text(Math.round(progressFrac() * 100) + "% to " + destField().code, 358, 356, 20, "#2dff6a", "right", "800");
+    mono(fmtInt(F.distM) + " m", 58, 400, 40, "#ffd60a", "left");
     text("VSI " + (F.vsi >= 0 ? "+" : "") + Math.round(F.vsi) + " FPM · AoA " + F.aoa.toFixed(0) + "° · " + F.gForce.toFixed(1) + " G",
          58, 430, 21, F.vsi < -750 ? "#ff9a9a" : "#bfe8ff", "left", "700");
 
     // Right stack: objective, score, wind, time.
-    panel(W - 382, 118, 348, 356, 0.76);
-    text("OBJECTIVE", W - 358, 162, 21, "#9fc7e8", "left", "700");
-    text(MissionDirector.objectiveLine(), W - 358, 202, 31, "#ffe9a8", "left", "800");
-    text("SCORE " + fmtInt(F.score) + "   COMBO x" + F.combo, W - 358, 250, 29, "#ffffff", "left", "800");
-    text("TIME " + fmtTime(F.elapsed) + " / PAR " + fmtTime(sortie().par), W - 358, 292, 25, "#bfe8ff", "left", "600");
-    text("WIND " + pad(w.windDir, 3) + "° @ " + w.windKt + " KT · " + w.label, W - 358, 334, 24, "#bfe8ff", "left", "600");
+    panel(W - 486, 118, 452, 356, 0.76);
+    text("OBJECTIVE", W - 462, 162, 21, "#9fc7e8", "left", "700");
+    text(MissionDirector.objectiveLine(), W - 462, 202, 26, "#ffe9a8", "left", "800");
+    text("SCORE " + fmtInt(F.score) + " · COMBO x" + F.combo, W - 462, 250, 24, "#ffffff", "left", "800");
+    text("TIME " + fmtTime(F.elapsed) + " / PAR " + fmtTime(sortie().par), W - 462, 292, 22, "#bfe8ff", "left", "600");
+    text("WIND " + pad(w.windDir, 3) + "°@" + w.windKt + "KT · " + w.label, W - 462, 334, 21, "#bfe8ff", "left", "600");
     // Wind arrow.
     ctx.save(); ctx.translate(W - 96, 322); ctx.rotate((w.windDir - F.heading) * Math.PI / 180);
     ctx.strokeStyle = "#7be0ff"; ctx.lineWidth = 5; ctx.lineCap = "round";
@@ -2030,12 +2030,12 @@ var HudRenderer = {
     ctx.fillStyle = "#7be0ff";
     ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(-11, -18); ctx.lineTo(11, -18); ctx.closePath(); ctx.fill();
     ctx.restore();
-    text("GEAR " + (F.gearDown ? "DOWN ▼" : "UP ▲") + "   FLAPS " + F.flaps + "/2" + (F.brake ? "   BRAKE" : ""),
-         W - 358, 380, 25, F.gearDown ? "#2dff6a" : "#ffd166", "left", "700");
-    text(homeField().code + " → " + destField().code + " · " + sortie().kind, W - 358, 422, 24, "#9fc7e8", "left", "600");
+    text("GEAR " + (F.gearDown ? "DOWN ▼" : "UP ▲") + " · FLAPS " + F.flaps + "/2" + (F.brake ? " · BRAKE" : ""),
+         W - 462, 380, 21, F.gearDown ? "#2dff6a" : "#ffd166", "left", "700");
+    text(homeField().code + " → " + destField().code + " · " + sortie().kind, W - 462, 422, 21, "#9fc7e8", "left", "600");
     var zoneNow = ZoneProgression.current(), zoneNext = ZoneProgression.next();
-    text("ZONE: " + zoneNow.name + (zoneNext ? " · " + zoneNext.short + " @ " + fmtInt(zoneNext.at) + " m" : " · FINAL ZONE"),
-         W - 358, 456, 21, zoneNow.color, "left", "800");
+    text("ZONE: " + zoneNow.name + (zoneNext ? " · " + zoneNext.short + "@" + fmtInt(zoneNext.at) + "m" : " · FINAL ZONE"),
+         W - 462, 456, 18, zoneNow.color, "left", "800");
 
     // Bottom-left: throttle + fuel bars with endurance.
     panel(34, H - 196, 348, 162, 0.76);
@@ -2045,15 +2045,10 @@ var HudRenderer = {
                     FuelPlanner.fraction(), Math.round(FuelPlanner.fraction() * 100) + "%",
                     FuelPlanner.isBingo() ? "#ff4040" : "#2dff6a");
 
-    // Bottom-right: minimap + mini checklist, progress rail far right.
+    // Bottom-right: minimap, progress rail far right. (The full
+    // SORTIE CHECKLIST on the left is the only checklist.)
     MinimapRenderer.draw(W - 560, H - 452, 400, 300);
     var checks = MissionDirector.checklist();
-    panel(W - 560, H - 138, 400, 104, 0.76);
-    text("MISSION CHECKLIST", W - 536, H - 104, 20, "#ffe9a8", "left", "800");
-    checks.slice(0, 3).forEach(function (c, i) {
-      text((c.done ? "☑ " : "☐ ") + c.label, W - 536, H - 72 + i * 30, 20,
-           c.done ? "#2dff6a" : "#dceeff", "left", "600");
-    });
     HudRenderer.progressRail();
     // Full checklist + equipped parts strip under the left data stack.
     panel(34, 462, 348, 238, 0.72);
@@ -2221,7 +2216,7 @@ function statPips(x, y, value, max, color) {
 function difficultyStars(x, y, diff) {
   var s = "";
   for (var i = 0; i < 5; i++) s += i < diff ? "★" : "☆";
-  text(s, x, y, 19, diff >= 4 ? "#ff9a6b" : "#ffd166", "left", "700");
+  text(s, x, y, 17, diff >= 4 ? "#ff9a6b" : "#ffd166", "left", "700");
 }
 
 var TitleBoard = {
@@ -2252,9 +2247,9 @@ var TitleBoard = {
     ctx.restore();
     text("Fly the mail. Thread the rings. Grease the landing.", W / 2, 168, 30, "#eaf4ff", "center", "600");
     // Counts ribbon — every number is implemented below.
-    panel(W / 2 - 730, 186, 1460, 54, 0.82);
-    text("12 SORTIES  •  6 AIRFIELDS  •  4 AIRCRAFT  •  96 RINGS  •  5 WEATHER FRONTS  •  COINS → PARTS → FARTHER",
-         W / 2, 222, 27, "#ffe9a8", "center", "800");
+    panel(W / 2 - 760, 186, 1520, 54, 0.82);
+    text("12 SORTIES • 6 AIRFIELDS • 4 AIRCRAFT • 96 RINGS • 5 WEATHER FRONTS • COINS → PARTS → FARTHER",
+         W / 2, 222, 25, "#ffe9a8", "center", "800");
 
     TitleBoard.missionBoard(40, 262, 820, 612);
     TitleBoard.hangar(888, 262, 992, 302);
@@ -2284,11 +2279,11 @@ var TitleBoard = {
       var ink = selected ? "#ffffff" : "#eef4ff";
       var dim = selected ? "#ffe9d6" : "#9fc7e8";
       mono(pad(s.id, 2), x + 34, ry + 28, 23, dim, "left");
-      text(s.name, x + 82, ry + 28, 25, ink, "left", "800");
-      text(AIRFIELDS[s.from].code + " → " + AIRFIELDS[s.to].code, x + 392, ry + 28, 21, dim, "left", "700");
-      text(s.rings + " rings", x + 528, ry + 28, 21, ink, "left", "700");
-      text(WEATHER[s.weather].label, x + 622, ry + 28, 19, dim, "left", "600");
-      difficultyStars(x + w - 118, ry + 28, s.diff);
+      text(s.name, x + 78, ry + 28, 23, ink, "left", "800");
+      text(AIRFIELDS[s.from].code + "→" + AIRFIELDS[s.to].code, x + 352, ry + 28, 19, dim, "left", "700");
+      text(s.rings + " rings", x + 496, ry + 28, 19, ink, "left", "700");
+      text(WEATHER[s.weather].label, x + 584, ry + 28, 18, dim, "left", "600");
+      difficultyStars(x + w - 114, ry + 28, s.diff);
       G.clickRegions.push({ x: x + 16, y: ry, w: w - 32, h: rowH - 5, action: "sortie", index: i });
     });
   },
@@ -2329,19 +2324,19 @@ var TitleBoard = {
     var s = sortie(), p = plane(), wthr = weather();
     sectionHead(x + 28, y + 38, "BRIEFING — " + s.name.toUpperCase(),
                 s.kind + " · " + s.time + " · goal " + fmtInt(routeTotalM()) + " m · par " + fmtTime(s.par));
-    text(homeField().code + " " + homeField().name + " → " + destField().code + " " + destField().name +
-         " · " + s.rings + " rings · " + wthr.label + " wind " + pad(wthr.windDir, 3) + "°@" + wthr.windKt +
-         "kt · " + p.name + " · zones to " + ZoneProgression.at(routeTotalM()).name,
-         x + 28, y + 84, 20, "#bfe8ff", "left", "600");
+    text(homeField().code + " → " + destField().code +
+         " · " + s.rings + " rings · " + wthr.label + " " + pad(wthr.windDir, 3) + "°@" + wthr.windKt +
+         "kt · " + p.name + " · zones: " + ZoneProgression.at(routeTotalM()).name,
+         x + 28, y + 84, 18, "#bfe8ff", "left", "600");
   },
   footer: function () {
     // Airfield + weather rosters (left), controls (centre), START (right).
     glassPanel(40, 892, 820, 150);
-    text("6 AIRFIELDS", 68, 930, 22, "#ffe9a8", "left", "800");
+    text("6 AIRFIELDS", 68, 928, 22, "#ffe9a8", "left", "800");
     AIRFIELDS.forEach(function (af, i) {
-      var ax = 68 + (i % 3) * 272, ay = 962 + Math.floor(i / 3) * 36;
-      text(af.code + " " + af.name, ax, ay, 21, "#eef4ff", "left", "700");
-      text(fmtInt(af.length) + " ft · " + af.region, ax, ay + 24, 17, "#9fc7e8", "left", "600");
+      var ax = 68 + (i % 3) * 272, ay = 956 + Math.floor(i / 3) * 48;
+      text(af.code + " " + af.name, ax, ay, 20, "#eef4ff", "left", "700");
+      text(fmtInt(af.length) + " ft · " + af.region, ax, ay + 23, 16, "#9fc7e8", "left", "600");
     });
     glassPanel(888, 892, 620, 150);
     text("CONTROLS · 🪙 " + CoinEconomy.balance() + " COINS · BEST " + fmtInt(PartsSystem.state.bestM) + " m", 916, 930, 21, "#ffe9a8", "left", "800");
