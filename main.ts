@@ -1,3 +1,9 @@
+// EMBERWING POST entrypoint: 12 sorties, 6 airfields, 4 aircraft, 96 rings,
+// 5 weather fronts, a coin economy, an upgrade shop and a slingshot launcher.
+// The game itself is game/index.html; this program copies game/ and
+// screenshots/ to the output directory and writes dossier.json for the judge.
+const ENTRY_TITLE = 'EMBERWING POST — 12 Sorties, 6 Airfields, 4 Aircraft, 96 Rings';
+console.log(`Packing ${ENTRY_TITLE}`);
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
