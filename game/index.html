@@ -102,10 +102,10 @@
  </div><button id="againBtn">FLY AGAIN</button>
 </div></div>
 
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {GLTFLoader} from './vendor/GLTFLoader.min.js';
 'use strict';
 const q=new URLSearchParams(location.search), SHOT=q.has('shot');
 const canvas=document.getElementById('c');
